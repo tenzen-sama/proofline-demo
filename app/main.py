@@ -4,6 +4,8 @@ import os
 import boto3
 import psycopg
 
+from app.events import publish_order_created
+
 CONFIG_BUCKET = os.environ["CONFIG_BUCKET"]
 DATABASE_URL = os.environ["DATABASE_URL"]
 
@@ -22,6 +24,7 @@ def create_order(customer_id: str, amount_cents: int) -> int:
             "INSERT INTO orders (customer_id, amount_cents) VALUES (%s, %s) RETURNING id",
             (customer_id, amount_cents),
         ).fetchone()
+    publish_order_created(row[0], customer_id)
     return row[0]
 
 
