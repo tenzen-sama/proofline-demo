@@ -15,6 +15,7 @@ resource "aws_ecs_task_definition" "orders" {
       environment = [
         { name = "CONFIG_BUCKET", value = aws_s3_bucket.config.bucket },
         { name = "DB_URL", value = var.database_url },
+        { name = "DATABASE_URL", value = var.database_url },
       ]
     }
   ])
