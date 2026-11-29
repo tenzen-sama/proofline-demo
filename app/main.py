@@ -5,7 +5,7 @@ import boto3
 import psycopg
 
 CONFIG_BUCKET = os.environ["CONFIG_BUCKET"]
-DATABASE_URL = os.environ["DATABASE_URL"]
+DATABASE_URL = os.environ["DB_URL"]
 
 s3 = boto3.client("s3")
 
