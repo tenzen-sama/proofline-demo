@@ -15,6 +15,7 @@ resource "aws_ecs_task_definition" "orders" {
       environment = [
         { name = "CONFIG_BUCKET", value = aws_s3_bucket.config.bucket },
         { name = "DATABASE_URL", value = var.database_url },
+        { name = "ORDER_EVENTS_QUEUE_URL", value = aws_sqs_queue.order_events.url },
       ]
     }
   ])
